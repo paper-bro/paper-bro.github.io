@@ -5,18 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-91SNPT9G03"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-91SNPT9G03");</script>
-<title>Run It Twice: How Looping Makes a 700B Model Deeper Without Making It Bigger — an interactive course on arXiv:2612.13385</title>
+<title>Looped Language Models — an interactive course on arXiv:2612.13385</title>
 <meta name="description" content="A 700B-parameter model gets a second pass over 22 of its layers, reusing weights. This course unpacks what that buys, what it costs, and why it fits repeated data better than a plain model.">
 <meta name="paper-bro" content="2612.13385">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B0B'/%3E%3Cpath d='M10 8h9l4 4v12H10z' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='22.5' cy='22.5' r='4.2' fill='%23D85A30'/%3E%3C/svg%3E">
 <link rel="canonical" href="https://aero.oops.wtf/paper-bro/abs/2612.13385">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="paper-bro">
-<meta property="og:title" content="Run It Twice: How Looping Makes a 700B Model Deeper Without Making It Bigger — an interactive course on arXiv:2612.13385">
+<meta property="og:title" content="Looped Language Models — an interactive course on arXiv:2612.13385">
 <meta property="og:description" content="A 700B-parameter model gets a second pass over 22 of its layers, reusing weights. This course unpacks what that buys, what it costs, and why it fits repeated data better than a plain model.">
 <meta property="og:url" content="https://aero.oops.wtf/paper-bro/abs/2612.13385">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","about":{"@type":"ScholarlyArticle","author":[{"@type":"Person","name":"Boyi Zeng"},{"@type":"Person","name":"Jianyu Wei"},{"@type":"Person","name":"Bo Yang"},{"@type":"Person","name":"Zekang Li"},{"@type":"Person","name":"Shijie Cao"},{"@type":"Person","name":"Zhouhan Lin"},{"@type":"Person","name":"Fuli Luo"}],"name":"Scaling Looped Language Models: Regularization and Efficiency in Depth","url":"https://arxiv.org/abs/2612.13385"},"description":"A 700B-parameter model gets a second pass over 22 of its layers, reusing weights. This course unpacks what that buys, what it costs, and why it fits repeated data better than a plain model.","inLanguage":"en","isAccessibleForFree":true,"name":"Run It Twice: How Looping Makes a 700B Model Deeper Without Making It Bigger","provider":{"@type":"Organization","name":"paper-bro","url":"https://aero.oops.wtf/paper-bro/"},"url":"https://aero.oops.wtf/paper-bro/abs/2612.13385"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","about":{"@type":"ScholarlyArticle","author":[{"@type":"Person","name":"Boyi Zeng"},{"@type":"Person","name":"Jianyu Wei"},{"@type":"Person","name":"Bo Yang"},{"@type":"Person","name":"Zekang Li"},{"@type":"Person","name":"Shijie Cao"},{"@type":"Person","name":"Zhouhan Lin"},{"@type":"Person","name":"Fuli Luo"}],"name":"Scaling Looped Language Models: Regularization and Efficiency in Depth","url":"https://arxiv.org/abs/2612.13385"},"description":"A 700B-parameter model gets a second pass over 22 of its layers, reusing weights. This course unpacks what that buys, what it costs, and why it fits repeated data better than a plain model.","inLanguage":"en","isAccessibleForFree":true,"name":"Looped Language Models","provider":{"@type":"Organization","name":"paper-bro","url":"https://aero.oops.wtf/paper-bro/"},"url":"https://aero.oops.wtf/paper-bro/abs/2612.13385"}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.0/index.css" integrity="sha384-xIqhvN2Z/Umq7Ox8y6t3uFHhjyQo0knjgs1wcj13JjTuHOGIaXBHO7eal9RhNMdd" crossorigin="anonymous" referrerpolicy="no-referrer"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.0/700.css" integrity="sha384-ABwFxKIeYuLxwfO9KnWKaJWmYGG07Ug5PUbvSA8+tyO6Mu3ceWIGYbq+DW5ktdGH" crossorigin="anonymous" referrerpolicy="no-referrer"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.0/800.css" integrity="sha384-3cPs4JJs1BZJaofPBViYLnJ19d9PukSSzhJVcd+D+o0alUa5zVFRGvZqHcwYRAgd" crossorigin="anonymous" referrerpolicy="no-referrer"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.3.0/index.css" integrity="sha384-+aDSenDTh79o4iTbyqV1a0t7NimPoIJzYQwPxZf88ryw9Q9RgzJimk6jI+j2DR6q" crossorigin="anonymous" referrerpolicy="no-referrer">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css" integrity="sha384-nH0MfJ44wi1dd7w6jinlyBgljjS8EJAh2JBoRad8a3VDw2K69vfaaqm4WnR+gXtA" crossorigin="anonymous" referrerpolicy="no-referrer">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js" integrity="sha384-CwjPRVHTvLiMBFjEoij+QZViMV5rhTOIp7CJzl24JEqpRDA1sJFHVXXLURktbYYp" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -177,14 +177,14 @@ footer a{color:var(--fg-2)}
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0B0B0B"/><path d="M10 8h9l4 4v12H10z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" opacity=".85"/><path d="M13 15h7M13 18.5h7" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/><circle cx="22.5" cy="22.5" r="4.2" fill="#D85A30"/></symbol></svg>
 <div class="grid-bg"></div>
 <header class="top"><div class="wrap">
-  <a class="brand" href="https://aero.oops.wtf/paper-bro/"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Run It Twice: How Looping Makes a 700B Model Deeper Without Making It Bigger</span></a>
+  <a class="brand" href="https://aero.oops.wtf/paper-bro/"><svg class="logo" aria-hidden="true"><use href="#logo"/></svg><span>Looped Language Models</span></a>
   <div class="prog"><div class="bar"><i id="progBar"></i></div><span id="progTxt">0 / 9 done</span></div>
 </div></header>
 <main class="wrap">
   <section class="hero">
     <div>
       <div class="eyebrow">Interactive course<span class="sep">·</span>8 lessons<span class="sep">·</span>arXiv:2612.13385</div>
-      <h1 class="display">Scaling Looped Language Models: Regularization and Efficiency in Depth, turned into eight short lessons with labs you can play with.</h1>
+      <h1 class="display">Deeper, without making it bigger</h1>
       <p class="lede">A 700B-parameter model gets a second pass over 22 of its layers, reusing weights. This course unpacks what that buys, what it costs, and why it fits repeated data better than a plain model.</p>
       <div class="chips"><span class="chip">📄 From arXiv:2612.13385 (Zeng et al.)</span><span class="chip">🔁 Loops, experts and agents</span><span class="chip">🧪 8 hands-on labs</span><span class="chip">🎓 Written for curious beginners</span><span class="chip">📝 8-question quiz</span><span class="chip live"><span class="dot"></span>~57 minutes</span></div>
       <div class="cta-row"><a class="btn btn-accent" href="#l1">Start lesson 1 →</a><a class="btn btn-sec" href="#lq">Jump to the quiz</a></div>
